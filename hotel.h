@@ -1,7 +1,7 @@
 #include<iostream>
 #include<vector>
 using namespace std;
-
+//JZRNZJRNZJKNRKJZ
 class Chambre
 {
 	private:
@@ -14,8 +14,10 @@ class Chambre
 		Chambre();
 		Chambre(int n, string t, float p, bool d);
 		Chambre(const Chambre &C);
-		//Fonctions ordinaires
-		friend Chambre operator+(int n); // i think?
+		//Methodes
+		 float operator+(int nuits);// i think? we dont use friend for operateur interne 
+		 friend ostream& operator<<(ostream& out, const Chambre &C);
+        friend istream& operator>>(istream& in, Chambre &C); // i think?
 };
 
 class Client
@@ -30,6 +32,13 @@ class Client
 		Client();
 		Client(string n, string p, string t, string e);
 		Client(const Client &C);
+		tring getnom() { return nom; }
+        string getprenom() { return prenom; }
+        string gettel() { return tel; }
+        string getemail() { return email; }
+	    friend ostream& operator<<(ostream& out, const Client &C);
+        friend istream& operator>>(istream& in, Client &C);
+
 };
 
 class Reservation
@@ -45,6 +54,12 @@ class Reservation
 		Reservation();
 		Reservation(Client cl, Chambre ch, string darrive, ddepart, bool conf);
 		Reservation(const Reservation &R);
+		//LES getters
+		string getdatearrivee() { return datearrivee; }
+        string getdatedepart() { return datedepart; }
+        bool getconfirmee() { return confirmee; }
+        Chambre getchambre() { return chambre; }
+
 		//Fonctions ordinaires
 		void confirmer();
 		void annuler();
@@ -57,10 +72,11 @@ class Hotel
 		string adresse;
 		vector<Chambre> chambres;
 		vector<Client> clients;
-		vector<Reservations> reservations;
+		vector<Reservation> reservations;
 	public:
 		//Constructeurs
-		Reservation();//i dont think we'll use the other ones
+		Hotel();
+		//Reservation();//i dont think we'll use the other ones
 		
 		//Fonctions ordinaires
 		bool ajoutChambre(const Chambre &C);
