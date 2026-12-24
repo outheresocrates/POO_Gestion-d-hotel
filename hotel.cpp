@@ -340,16 +340,16 @@ vector<Chambre> Hotel::rechercherParType(string type)
         cout<<"8. Supprimer un client"<<endl;
         cout<<"9. Supprimer une reservation"<<endl;
         
-void menuChambres(Hotel &h1)
+void menuChambre(Chambre &cha)
 {
 	int choice=-1;
 	do
 	{
 		cout<<endl;
-        cout<<"---------- Modification des chambres ----------"<<endl;
-        cout<<"1. Ajouter une chambre"<<endl;
-        cout<<"2. Afficher les chambres"<<endl;
-        cout<<"3. Supprimer une chambre"<<endl;
+        cout<<"---------- Menu chambre ----------"<<endl;
+        cout<<"1. Creer une nouvelle chambre"<<endl;
+        cout<<"2. Afficher la derniere chambre cree"<<endl;
+        cout<<"3. Verifier la disponibilite d'une chambre"<<endl;
         cout<<"4. Fermer le menu chambres"<<endl;
 		cout<<"Ecrivez votre choix ici: ";
 		cin>>choice;
@@ -384,12 +384,17 @@ void menuChambres(Hotel &h1)
 	} while(choice<0);
 }
 
-void menuClients(Hotel &h1))
+void menuClient(Client &cli))
 {
 	
 }
 
-void menuReservations(Hotel &h1))
+void menuReservation(Reservation &res))
+{
+	
+}
+
+void menuHotel(Hotel &ho))
 {
 	
 }
