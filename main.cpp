@@ -6,7 +6,7 @@ int main()
 {   
 	Chambre ch(1, "simple", 256.5, true);
     Client cl("Lina", "Farah", "0606060606", "lfarah@gmail.com");
-    Reservation r(1, cl, ch, "01/01/2027", "07/01/2027", true)
+    Reservation r(1, cl, ch, "01/01/2027", "07/01/2027", true);
 	Hotel h;
 	
 	int choice=-1;
@@ -14,10 +14,10 @@ int main()
 	{
 		cout<<endl;
         cout<<"========== BIENVENU(E) A VOTRE MENU D'ADMIN =========="<<endl;
-        cout<<"1. Options sur la derniere chambre"<<endl;
-        cout<<"2. Options sur le dernier client"<<endl;
-        cout<<"3. Options sur la derniere reservation"<<endl;
-        cout<<"4. Options sur l'hotel"<<endl;
+        cout<<"1. Options chambre"<<endl;
+        cout<<"2. Options client"<<endl;
+        cout<<"3. Options reservation"<<endl;
+        cout<<"4. Options hotel"<<endl;
         cout<<"5. Fermer le menu"<<endl;
 		cout<<"Ecrivez votre choix ici: ";
 		cin>>choice;
@@ -36,7 +36,7 @@ int main()
 			
 			case 3:
 			{
-				menuReservation(r);
+				menuReservation(r, ch, cl);
 			} break;
 			
 			case 4:

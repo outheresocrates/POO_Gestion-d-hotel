@@ -17,6 +17,7 @@ class Chambre
 		Chambre(const Chambre &C);
 		//Methodes
 		string getTypeC(){ return typeC; }
+		int getnumC(){ return numC; }
 		//float operator+(int nuits);// i think this is supposed to go in reservations? otherwise it makes no sense to me
 		bool operator==(const Chambre &C);
 		
@@ -65,8 +66,8 @@ class Reservation
 		Reservation(int id, Client cl, Chambre ch, string darrive, string ddepart, bool conf);
 		Reservation(const Reservation &R);
 		//Getters
-		Chambre getId() { return id; }
-		Chambre getClient() { return client; }
+		int getId() { return id; }
+		Client getClient() { return client; }
 		Chambre getChambre() { return chambre; }
 		string getDatearrivee() { return datearrivee; }
         string getDatedepart() { return datedepart; }
@@ -104,10 +105,13 @@ class Hotel
 		bool supprReservation(int id);
 		void afficherReservations();
 		
+		vector<Chambre> rechercherParType(string type);
+		
 		
 };
 
 //=======================CLEANER MENU FUNCTIONS========================
-void menuChambres(Hotel &h1);
-void menuClients(Hotel &h1));
-void menuReservations(Hotel &h1));
+void menuChambre(Chambre &cha);
+void menuClient(Client &cli);
+void menuReservation(Reservation &res, const Chambre &ch, const Client &cl);
+void menuHotel(Hotel &ho);

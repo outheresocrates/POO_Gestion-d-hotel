@@ -1,13 +1,13 @@
 #include "hotel.h"
 //===========CLASSE CHAMBRE=================================
-chambre::chambre() //constructeur par defaut
+Chambre::Chambre() //constructeur par defaut
 {
     numC=0;
     typeC="";
     prixnuit=0;
     dispo=true;
 }
-chambre::chambre(int n, string t, float p, bool d) //constructeur parametre
+Chambre::Chambre(int n, string t, float p, bool d) //constructeur parametre
 {
     numC=n;
     typeC=t;
@@ -54,9 +54,9 @@ istream& operator>>(istream& in, Chambre &C)
 	cout<<"Type de chambre: ";
 	do
 	{
-		cout<<"Choisissez:   1-Simple   2-Double   3-Suite";
+		cout<<"Choisissez:   1-Simple   2-Double   3-Suite"<<endl;
 		cin>>typechoice;
-	} while(typechoice<0 || typechoice>3)
+	} while(typechoice<0 || typechoice>3);
     
     C.typeC=((typechoice==1)?"simple":(typechoice==2)?"double":"suite");
 
@@ -124,7 +124,7 @@ istream& operator>>(istream& in, Client &C)
 //====================CLASSE RESERVATION=======================
 Reservation::Reservation()
 {
-    id=0
+    id=0;
 	datearrivee="";
 	datedepart="";
     confirmee=false;
@@ -193,13 +193,14 @@ bool Hotel::ajouterChambre(const Chambre &C)
 {
     chambres.push_back(C);
     cout<<"Chambre ajoutee."<<endl;
+    return 1;
 }
 
 bool Hotel::supprChambre(int numc)
 {
     for(int i=0; i<chambres.size(); i++)
     {
-        if(chambres[i].getnumC()==num)
+        if(chambres[i].getnumC()==numc)
         {
             chambres.erase(chambres.begin()+i);
             cout<<"Chambre supprimee."<<endl;
@@ -210,6 +211,7 @@ bool Hotel::supprChambre(int numc)
     cout<<"Chambre introuvable."<<endl;
     return 0;
 }
+
 
 bool Hotel::ajouterClient(const Client &C)
 {
@@ -249,7 +251,7 @@ bool Hotel::supprClient(string email)
     return false;
 }
 */
-void Hotel::ajouterReservation(const Reservation &R)
+bool Hotel::ajouterReservation(const Reservation &R)
 {
 	reservations.push_back(R);
     cout<<"Reservation ajoutee avec succes."<<endl;
@@ -260,7 +262,7 @@ bool Hotel::supprReservation(int id)
 {
     for(int i=0; i<reservations.size(); i++)
     {
-        if(reservations[i].getId()==email)
+        if(reservations[i].getId()==id)
         {
             reservations.erase(reservations.begin()+i);
             cout<<"Reservation supprime."<<endl;
@@ -320,7 +322,7 @@ vector<Chambre> Hotel::rechercherParType(string type)
 
     for(i=0; i<chambres.size(); i++)
     {
-        if((chambres[i].getTypeC())==tolower(typeC))
+        if((chambres[i].getTypeC())==type)
         {
             trouvees.push_back(chambres[i]);
         }
@@ -331,14 +333,6 @@ vector<Chambre> Hotel::rechercherParType(string type)
 
 //=======================CLEANER MENU FUNCTIONS========================
 
-        cout<<"2. Ajouter un client"<<endl;
-        cout<<"3. Ajouter une reservation"<<endl;
-
-        cout<<"5. Afficher les clients"<<endl;
-        cout<<"6. Afficher les reservations"<<endl;
-        cout<<"7. "<<endl;
-        cout<<"8. Supprimer un client"<<endl;
-        cout<<"9. Supprimer une reservation"<<endl;
         
 void menuChambre(Chambre &cha)
 {
@@ -349,8 +343,7 @@ void menuChambre(Chambre &cha)
         cout<<"---------- Menu chambre ----------"<<endl;
         cout<<"1. Creer une nouvelle chambre"<<endl;
         cout<<"2. Afficher la derniere chambre cree"<<endl;
-        cout<<"3. Verifier la disponibilite d'une chambre"<<endl;
-        cout<<"4. Fermer le menu chambres"<<endl;
+        cout<<"3. Fermer le menu chambre"<<endl;
 		cout<<"Ecrivez votre choix ici: ";
 		cin>>choice;
 		
@@ -358,43 +351,88 @@ void menuChambre(Chambre &cha)
 		{
 			case 1:
 			{
-				Chambre c1;
-				cin<<c1;
-				h1.ajoutChambre(c1);
-			}
+				cin>>cha;
+			} break;
+			
 			case 2:
 			{
-				h1.afficheChambres();
-			}
-			case 3:
-			{
-				bool success=false;
-				int numc;
-				cout<<"Quelle chambre supprimer?";
-				cin>>numc;
-				success=h1.supprChambre(numc);
-				
-				
-			}
-			case 4:
-			{
-				cout<<"A bientot."; return 0;
-			}
+				cout<<cha;
+			} break;
 		}
-	} while(choice<0);
+	} while(choice!=3);
 }
 
-void menuClient(Client &cli))
+void menuClient(Client &cli)
 {
-	
+	int choice=-1;
+	do
+	{
+		cout<<endl;
+        cout<<"---------- Menu client ----------"<<endl;
+        cout<<"1. Creer un nouveau client"<<endl;
+        cout<<"2. Afficher le dernier client cree"<<endl;
+        cout<<"3. Fermer le menu client"<<endl;
+		cout<<"Ecrivez votre choix ici: ";
+		cin>>choice;
+		
+        switch(choice)
+		{
+			case 1:
+			{
+				cin>>cli;
+			} break;
+			
+			case 2:
+			{
+				cout<<cli;
+			} break;
+		}
+	} while(choice!=3);
 }
 
-void menuReservation(Reservation &res))
+void menuReservation(Reservation &res, const Chambre &ch, const Client &cl)
 {
-	
+	int choice=-1;
+	do
+	{
+		cout<<endl;
+        cout<<"---------- Menu reservation ----------"<<endl;
+        cout<<"1. Creer une nouvelle reservation a partir des derniers client et chambre crees"<<endl;
+        cout<<"2. Afficher la derniere reservation cree"<<endl;
+        cout<<"3. Fermer le menu reservation"<<endl;
+		cout<<"Ecrivez votre choix ici: ";
+		cin>>choice;
+		
+        switch(choice)
+		{
+			case 1:
+			{
+				int id;
+				string datear, datede;
+				bool confi;
+				
+				cout<<endl<<"Identifiant (int): ";
+				cin>>id;
+				cout<<endl<<"Date d arrivee (dd/mm/yyyy): ";
+				cin>>datear;
+				cout<<endl<<"Date de depart (dd/mm/yyyy): ";
+				cin>>datede;
+				cout<<endl<<"Confirmation (1 or 0): ";
+				cin>>confi;
+				
+				Reservation newres(id, cl, ch, datear, datede, confi);
+				res=newres;
+			} break;
+			
+			case 2:
+			{
+				cout<<res;
+			} break;
+		}
+	} while(choice!=3);
 }
 
-void menuHotel(Hotel &ho))
+void menuHotel(Hotel &ho)
 {
-	
+	return;
 }
