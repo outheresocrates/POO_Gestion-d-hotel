@@ -25,6 +25,38 @@ float Chambre::operator+(int nuits)
 {
     return prixnuit*nuits;
 }
+istream& operator>>(istream& in, Chambre &C)
+ {
+ 	 cout<<"Numero de chambre : ";
+    in>>C.numC;
+
+    cout<<"Type de chambre : ";
+    in>>C.typeC;
+
+    cout<<"Prix par nuit : ";
+    in>>C.prixnuit;
+
+    C.dispo=true;
+
+    return in;
+ }
+ ostream& operator<<(ostream& out, const Chambre &C)
+{
+    out<<"Numero : "<<C.numC<<endl;
+    out<<"Type : "<<C.typeC<<endl;
+    out<<"Prix par nuit : "<<C.prixnuit<<endl;
+
+    if(C.dispo)
+        out<<"Disponibilite "<<endl;
+    else
+        out<<" Y'a pas de Disponibilite "<<endl;
+
+    return out;
+}
+bool Chambre::operator==(const Chambre &C)
+{
+    return numC==C.numC;
+}
 //=======================CLASSE CLIENT=============================
 Client::Client()
 {
@@ -48,6 +80,36 @@ Client::Client(const Client &C)
       email=C.email;
 
 }
+istream& operator>>(istream& in, Client &C)
+{
+	cout<<"Nom de client: ";
+	in>>C.nom;
+	cout<<"Prenom du client: " ;
+	in>>C.prenom;
+	cout<<"Numero de telephone: ";
+	in>>C.tel;
+	cout<<"Email: ";
+	in>>C.email;
+	return in;
+	
+}
+ostream& operator<<(ostream& out, const Client &C)
+{
+    out<<"Nom : "<<C.nom<<endl;
+    out<<"Prenom : "<<C.prenom<<endl;
+    out<<"Telephone : "<<C.tel<<endl;
+    out<<"Email : "<<C.email<<endl;
+
+    return out;
+}
+
+bool Client::operator==(const Client &C)
+{
+    return email==C.email;
+}
+
+
+
 //====================CASSE RESERVATION=======================
 Reservation::Reservation()
 {
@@ -83,6 +145,23 @@ void Reservation::annuler()
 {
     confirmee=false;
 }
+ostream& operator<<(ostream& out, const Reservation &R)
+{
+    out<<"Client : "<<R.client.getnom()<<" "
+       <<R.client.getprenom()<<endl;
+
+    out<<"Chambre : "<<R.chambre.getnumC()<<endl;
+
+    out<<"Date d'arrivee : "<<R.datearrivee<<endl;
+    out<<"Date de depart : "<<R.datedepart<<endl;
+
+    if(R.confirmee)
+        out<<" Confirmee"<<endl;
+    else
+        out<<" Annulee"<<endl;
+
+    return out;
+}
 //=======================CLASSE HOTEL========================
 Hotel::Hotel()
 {
@@ -104,7 +183,17 @@ void Hotel::ajouterChambre(Chambre C)
 
 void Hotel::supprimerChambre(int num)
 {
-    
+     for(int i=0; i<chambres.size(); i++)
+    {
+        if(chambres[i].getnumC()==num)
+        {
+            chambres.erase(chambres.begin()+i);
+            cout<<"Chambre supprimee"<<endl;
+            return;
+        }
+    }
+
+    cout<<"Chambre introuvable"<<endl;
 }
 
 void Hotel::ajouterClient(Client C)
@@ -115,9 +204,33 @@ void Hotel::ajouterClient(Client C)
 
 void Hotel::supprimerClient(string email)
 {
-    
-}
+     for(int i=0; i<clients.size(); i++)
+    {
+        if(clients[i].getemail()==email)
+        {
+            clients.erase(clients.begin()+i);
+            cout<<"Client supprime."<<endl;
+            return;
+        }
+    }
 
+    cout<<"Client introuvable."<<endl;
+}
+bool Hotel::rechercherClient(string email, Client &C)
+{
+    int i;
+
+    for(i=0; i<clients.size(); i++)
+    {
+        if(clients[i].getemail()==email)
+        {
+            C=clients[i];
+            return true;
+        }
+    }
+
+    return false;
+}
 void Hotel::ajouterReservation(Reservation R)
 {
     
@@ -152,7 +265,7 @@ void Hotel::afficherClients()
 
     for(i=0; i<clients.size(); i++)
     {
-        cout<<"-------------------"<<endl;
+        cout<<""<<endl;
         cout<<clients[i];
     }
 }
@@ -170,5 +283,22 @@ void Hotel::afficherReservations()
         cout<<reservations[i];
         cout<<""<<endl;
     }
+}
+void Hotel::rechercherParType(string type)
+{
+    int i;
+    bool trouve=false;
+
+    for(i=0; i<chambres.size(); i++)
+    {
+        if(chambres[i].gettypeC()==type)
+        {
+            cout<<chambres[i]<<endl;
+            trouve=true;
+        }
+    }
+
+    if(!trouve)
+        cout<<"Aucune chambre de ce type."<<endl;
 }
 

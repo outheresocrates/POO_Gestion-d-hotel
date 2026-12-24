@@ -15,9 +15,11 @@ class Chambre
 		Chambre(int n, string t, float p, bool d);
 		Chambre(const Chambre &C);
 		//Methodes
-		 float operator+(int nuits);// i think? we dont use friend for operateur interne 
-		 friend ostream& operator<<(ostream& out, const Chambre &C);
-        friend istream& operator>>(istream& in, Chambre &C); // i think?
+		float operator+(int nuits);// i think? we dont use friend for operateur interne 
+		friend ostream& operator<<(ostream& out, const Chambre &C);
+        friend istream& operator>>(istream& in, Chambre &C); 
+		// i think?
+		bool operator==(const Chambre &C);
 };
 
 class Client
@@ -38,6 +40,7 @@ class Client
         string getemail() { return email; }
 	    friend ostream& operator<<(ostream& out, const Client &C);
         friend istream& operator>>(istream& in, Client &C);
+        bool operator==(const Client &C);
 
 };
 
@@ -61,8 +64,10 @@ class Reservation
         Chambre getchambre() { return chambre; }
 
 		//Fonctions ordinaires
+		
 		void confirmer();
 		void annuler();
+		friend ostream& operator<<(ostream& out, const Reservation &R );
 };
 
 class Hotel
