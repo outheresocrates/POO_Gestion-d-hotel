@@ -1,7 +1,8 @@
 #include<iostream>
 #include<vector>
+#include<string>
 using namespace std;
-//JZRNZJRNZJKNRKJZ
+
 class Chambre
 {
 	private:
@@ -15,11 +16,12 @@ class Chambre
 		Chambre(int n, string t, float p, bool d);
 		Chambre(const Chambre &C);
 		//Methodes
-		float operator+(int nuits);// i think? we dont use friend for operateur interne 
-		friend ostream& operator<<(ostream& out, const Chambre &C);
-        friend istream& operator>>(istream& in, Chambre &C); 
-		// i think?
+		string getTypeC(){ return typeC; }
+		//float operator+(int nuits);// i think this is supposed to go in reservations? otherwise it makes no sense to me
 		bool operator==(const Chambre &C);
+		
+		friend ostream& operator<<(ostream& out, const Chambre &C);
+        friend istream& operator>>(istream& in, Chambre &C);
 };
 
 class Client
@@ -34,19 +36,24 @@ class Client
 		Client();
 		Client(string n, string p, string t, string e);
 		Client(const Client &C);
-		tring getnom() { return nom; }
-        string getprenom() { return prenom; }
-        string gettel() { return tel; }
-        string getemail() { return email; }
+		//Getters
+		string getNom(){ return nom; }
+        string getPrenom(){ return prenom; }
+        string getTel(){ return tel; }
+        string getEmail(){ return email; }
+        //Autres methodes
+        bool operator==(const Client &C);
+        
 	    friend ostream& operator<<(ostream& out, const Client &C);
         friend istream& operator>>(istream& in, Client &C);
-        bool operator==(const Client &C);
+        
 
 };
 
 class Reservation
 {
 	private:
+		int id; //otherwise there's nothing to find it with...
 		Client client;
 		Chambre chambre;
 		string datearrivee;
@@ -55,18 +62,19 @@ class Reservation
 	public:
 		//Constructeurs
 		Reservation();
-		Reservation(Client cl, Chambre ch, string darrive, ddepart, bool conf);
+		Reservation(int id, Client cl, Chambre ch, string darrive, string ddepart, bool conf);
 		Reservation(const Reservation &R);
-		//LES getters
-		string getdatearrivee() { return datearrivee; }
-        string getdatedepart() { return datedepart; }
-        bool getconfirmee() { return confirmee; }
-        Chambre getchambre() { return chambre; }
-
+		//Getters
+		Chambre getId() { return id; }
+		Chambre getClient() { return client; }
+		Chambre getChambre() { return chambre; }
+		string getDatearrivee() { return datearrivee; }
+        string getDatedepart() { return datedepart; }
+        bool getConfirmee() { return confirmee; }
 		//Fonctions ordinaires
-		
 		void confirmer();
 		void annuler();
+		
 		friend ostream& operator<<(ostream& out, const Reservation &R );
 };
 
@@ -81,19 +89,25 @@ class Hotel
 	public:
 		//Constructeurs
 		Hotel();
-		//Reservation();//i dont think we'll use the other ones
+		Hotel(string n, string a);
 		
 		//Fonctions ordinaires
-		bool ajoutChambre(const Chambre &C);
+		bool ajouterChambre(const Chambre &C);
 		bool supprChambre(int numc);
+		void afficherChambres();
 		
-		bool ajoutClient(const Client &C);
+		bool ajouterClient(const Client &C);
 		bool supprClient(string email);
+		void afficherClients();
 		
-		bool ajoutReservation(const Reservation &R);
-		bool supprReservation(); //mmm what are we gonna find it with?
+		bool ajouterReservation(const Reservation &R);
+		bool supprReservation(int id);
+		void afficherReservations();
 		
-		void afficheClients();
-		void afficheChambres();
-		void afficheReservations();
+		
 };
+
+//=======================CLEANER MENU FUNCTIONS========================
+void menuChambres(Hotel &h1);
+void menuClients(Hotel &h1));
+void menuReservations(Hotel &h1));
