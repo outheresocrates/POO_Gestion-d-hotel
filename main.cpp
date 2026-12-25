@@ -6,7 +6,7 @@ int main()
 {   
 	Chambre ch(1, "simple", 256.5, true);
     Client cl("Lina", "Farah", "0606060606", "lfarah@gmail.com");
-    Reservation r(1, cl, ch, "01/01/2027", "07/01/2027", true);
+    Reservation r(1, cl, ch, "01/01/2027", "04/01/2027", true);
 	Hotel h;
 	
 	int choice=-1;
@@ -41,7 +41,7 @@ int main()
 			
 			case 4:
 			{
-				menuHotel(h);
+				menuHotel(h, ch, cl, r);
 			} break;
 			
 			case 5:
@@ -49,7 +49,7 @@ int main()
 				cout<<"A bientot."; return 0;
 			} break;
 		}
-	} while(choice<0);
+	} while(choice<6 && choice>0);
 	
 	return 0;
 }

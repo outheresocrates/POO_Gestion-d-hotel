@@ -56,7 +56,7 @@ istream& operator>>(istream& in, Chambre &C)
 	{
 		cout<<"Choisissez:   1-Simple   2-Double   3-Suite"<<endl;
 		cin>>typechoice;
-	} while(typechoice<0 || typechoice>3);
+	} while(typechoice<1 || typechoice>3);
     
     C.typeC=((typechoice==1)?"simple":(typechoice==2)?"double":"suite");
 
@@ -84,10 +84,10 @@ Client::Client(string n, string p, string t, string e)
 }
 Client::Client(const Client &C)
 {
-      nom=C.nom;
-      prenom=C.prenom;
-      tel=C.tel;
-      email=C.email;
+	nom=C.nom;
+	prenom=C.prenom;
+	tel=C.tel;
+	email=C.email;
 
 }
 
@@ -235,22 +235,7 @@ bool Hotel::supprClient(string email)
     cout<<"Client introuvable."<<endl;
     return 0;
 }
-/*bool Hotel::rechercherClient(string email, Client &C)
-{
-    int i;
 
-    for(i=0; i<clients.size(); i++)
-    {
-        if(clients[i].getemail()==email)
-        {
-            C=clients[i];
-            return true;
-        }
-    }
-
-    return false;
-}
-*/
 bool Hotel::ajouterReservation(const Reservation &R)
 {
 	reservations.push_back(R);
@@ -330,6 +315,28 @@ vector<Chambre> Hotel::rechercherParType(string type)
 
     return trouvees;
 }
+vector<Reservation> Hotel::rechercherParClient(string e)
+{
+	int i;
+	vector<Reservation> trouvees;
+	for(i=0;i<reservations.size();i++)
+	{
+		if((reservations[i].getClient()).getEmail() == e) trouvees.push_back(reservations[i]);
+	}
+	return trouvees;
+}
+
+float Hotel::revenuTotal()
+{
+    float sum=0;
+    int nb_nuits=3; //making 3 the default cause we didn't code a way to count the number of nights :/
+    for(int i=0; i<reservations.size(); i++)
+    {
+        Chambre c=(reservations[i]).getChambre();
+        sum+=c.getPrixNuit()*nb_nuits;
+    }
+    return sum;
+}
 
 //=======================CLEANER MENU FUNCTIONS========================
 
@@ -387,7 +394,7 @@ void menuClient(Client &cli)
 				cout<<cli;
 			} break;
 		}
-	} while(choice!=3);
+	} while(choice<3 && choice>0);
 }
 
 void menuReservation(Reservation &res, const Chambre &ch, const Client &cl)
@@ -429,10 +436,120 @@ void menuReservation(Reservation &res, const Chambre &ch, const Client &cl)
 				cout<<res;
 			} break;
 		}
-	} while(choice!=3);
+	} while(choice<3 && choice>0);
 }
 
-void menuHotel(Hotel &ho)
+void menuHotel(Hotel &ho, const Chambre &ch, const Client &cl, Reservation &res)
 {
-	return;
+	int choice=-1;
+	do
+	{
+		cout<<endl;
+        cout<<"---------- Menu Hotel ----------"<<endl;
+        cout<<"1. Ajouter la derniere chambre cree a l'hotel"<<endl;
+        cout<<"2. Supprimer une chambre"<<endl;
+        cout<<"3. Afficher les chambres"<<endl;
+        cout<<"4. Ajouter le dernier client cree a l'hotel"<<endl;
+        cout<<"5. Supprimer un client"<<endl;
+        cout<<"6. Afficher les clients"<<endl;
+        cout<<"7. Ajouter la derniere reservation cree a l'hotel"<<endl;
+        cout<<"8. Supprimer une reservation"<<endl;
+        cout<<"9. Afficher les reservations"<<endl;
+        cout<<"10. Rechercher les chambres par type"<<endl;
+        cout<<"11. Rechercher les reservations par client"<<endl;
+        cout<<"12. Afficher le revenu total"<<endl;
+        cout<<"13. Fermer le menu hotel"<<endl;
+		cout<<"Ecrivez votre choix ici: ";
+		cin>>choice;
+		
+        switch(choice)
+		{
+			//---
+			case 1:
+			{
+				ho.ajouterChambre(ch);
+			} break;
+			
+			case 2:
+			{
+				int n;
+				cout<<"Entrez le numero de chambre a supprimer: ";
+				cin>>n;
+				ho.supprChambre(n);
+			} break;
+			
+			case 3:
+			{
+				ho.afficherChambres();
+			} break;
+			
+			//----------
+			case 4:
+			{
+				ho.ajouterClient(cl);
+			} break;
+			
+			case 5:
+			{
+				string em;
+				cout<<"Entrez l'email du client a supprimer: ";
+				cin>>em;
+				ho.supprClient(em);
+			} break;
+			
+			case 6:
+			{
+				ho.afficherClients();
+			} break;
+			
+			//----------
+			case 7:
+			{
+				ho.ajouterReservation(res);
+			} break;
+			
+			case 8:
+			{
+				int n;
+				cout<<"Entrez l'identifiant de la reservation a supprimer: ";
+				cin>>n;
+				ho.supprReservation(n);
+			} break;
+			
+			case 9:
+			{
+				ho.afficherReservations();
+			} break;
+			
+			//----------
+			case 10:
+			{
+				string t;
+				cout<<"Entrez le type de chambre a rechercher: ";
+				cin>>t;
+				vector<Chambre> result= ho.rechercherParType(t);
+				for(int i=0 ; i<result.size(); i++)
+				{
+					cout<<"->"<< result[i];
+				}
+			} break;
+			
+			case 11:
+			{
+				string t;
+				cout<<"Entrez l'email du client a rechercher: ";
+				cin>>t;
+				vector<Reservation> result= ho.rechercherParClient(t);
+				for(int i=0 ; i<result.size(); i++)
+				{
+					cout<<"->"<< result[i];
+				}
+			} break;
+			
+			case 12:
+			{
+				cout<<"Le revenu total: "<< ho.revenuTotal();
+			}
+		}
+	} while(choice<13 && choice>0);
 }
